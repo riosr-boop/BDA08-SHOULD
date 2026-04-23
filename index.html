@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHOULD — Advice & Suggestions</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f5f5f7;
+    --card: #ffffff;
+    --border: #e2e2e8;
+    --accent: #e8622a;
+    --accent2: #c94a1a;
+    --green: #2a9d5c;
+    --red: #d94040;
+    --blue: #2a6fcf;
+    --purple: #7c4dbb;
+    --text: #1a1a2e;
+    --muted: #6b6b8a;
+    --gold: #c78a00;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    padding: 80px 24px 60px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 0%, #fde8dc 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 10vw, 96px);
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(135deg, #1a1a2e 30%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -2px;
+  }
+  .hero-sub {
+    margin-top: 16px;
+    font-size: 18px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+  .hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 28px;
+  }
+  .chip {
+    background: var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 14px;
+    border-radius: 20px;
+    letter-spacing: .04em;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .chip:hover, .chip.active {
+    background: var(--accent);
+    color: #fff;
+    color: #1a0a00;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 16px;
+    display: flex;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: .05em;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all .2s;
+  }
+  .nav a:hover { color: var(--text); border-color: var(--accent); }
+  .nav a .nav-icon { font-size: 14px; }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+  section {
+    padding: 60px 0 20px;
+    scroll-margin-top: 52px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+  .section-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #1a1a2e;
+  }
+  .section-header p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .info-card .ic-icon { font-size: 28px; margin-bottom: 10px; }
+  .info-card h4 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .info-card p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+  /* ── FORMULA BOX ── */
+  .formula {
+    background: linear-gradient(135deg, #f0eeff 0%, #ece8ff 100%);
+    border: 1px solid #d0c8f0;
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .formula::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--purple));
+  }
+  .formula-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--purple);
+    margin-bottom: 10px;
+  }
+  .formula-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 15px;
+    color: #1a1a2e;
+  }
+  .formula-text .sub { color: var(--blue); font-style: italic; }
+  .formula-text .kw { color: var(--accent); font-weight: 500; }
+  .formula-text .verb { color: var(--green); }
+
+  /* ── EXAMPLE ROWS ── */
+  .ex-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 600px) { .ex-row { grid-template-columns: 1fr; } }
+
+  .ex-bubble {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all .25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .ex-bubble:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(244,162,97,.1);
+  }
+  .ex-bubble .tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .ex-bubble .en {
+    font-size: 15px;
+    color: #1a1a2e;
+    font-weight: 500;
+  }
+  .ex-bubble .es {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+    display: none;
+  }
+  .ex-bubble.revealed .es { display: block; }
+  .ex-bubble .reveal-hint {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+    opacity: .6;
+  }
+
+  .tag-aff { color: var(--green); }
+  .tag-neg { color: var(--red); }
+  .tag-q { color: var(--blue); }
+  .tag-ans { color: var(--gold); }
+  .tag-wh { color: var(--purple); }
+
+  /* ── TYPE PILLS ── */
+  .pill-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .pill {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .04em;
+  }
+  .pill-aff { background: rgba(82,183,136,.15); color: var(--green); }
+  .pill-neg { background: rgba(224,92,92,.15); color: var(--red); }
+  .pill-q { background: rgba(126,184,247,.15); color: var(--blue); }
+  .pill-wh { background: rgba(180,143,222,.15); color: var(--purple); }
+
+  /* ── USE WHEN TABLE ── */
+  .use-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .use-table th {
+    text-align: left;
+    padding: 10px 16px;
+    background: var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .use-table th:first-child { border-radius: 8px 0 0 8px; }
+  .use-table th:last-child { border-radius: 0 8px 8px 0; }
+  .use-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .use-table tr:last-child td { border-bottom: none; }
+  .use-table .q-col { color: var(--accent); font-weight: 600; width: 90px; }
+  .use-table .ans-col { color: var(--text); }
+  .use-table .ex-col { color: var(--muted); font-style: italic; font-size: 13px; }
+
+  /* ── Q&A PAIRS ── */
+  .qa-pair {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .qa-q { 
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    background: rgba(42,111,207,.06);
+    border-bottom: 1px solid var(--border);
+  }
+  .qa-q .q-badge {
+    width: 24px; height: 24px;
+    background: var(--blue);
+    color: #0f0e17;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .qa-q .q-text { font-size: 15px; color: var(--blue); font-weight: 500; }
+  .qa-answers { padding: 12px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .qa-ans-row { display: flex; gap: 10px; align-items: flex-start; }
+  .ans-badge {
+    font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    padding: 2px 8px; border-radius: 6px; flex-shrink: 0; margin-top: 2px;
+  }
+  .ans-yes { background: rgba(82,183,136,.2); color: var(--green); }
+  .ans-no { background: rgba(224,92,92,.2); color: var(--red); }
+  .ans-full { font-size: 14px; color: var(--text); }
+  .ans-short { font-size: 13px; color: var(--muted); font-style: italic; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 48px 0;
+  }
+
+  /* ── TEST SECTION ── */
+  #test {
+    padding: 60px 0 80px;
+    scroll-margin-top: 52px;
+  }
+  .test-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .test-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: #1a1a2e;
+  }
+  .test-header p { color: var(--muted); margin-top: 8px; }
+
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+    transition: border-color .3s;
+  }
+  .q-card.correct { border-color: var(--green); }
+  .q-card.wrong { border-color: var(--red); }
+
+  .q-num {
+    font-size: 11px; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+  }
+  .q-text-main {
+    font-size: 16px; font-weight: 500; color: #1a1a2e; margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .q-text-main .blank {
+    display: inline-block;
+    background: var(--border);
+    border-radius: 4px;
+    padding: 0 10px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    min-width: 60px;
+    text-align: center;
+  }
+
+  .options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+  }
+  .opt-btn {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: #1a1a2e;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: all .2s;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: rgba(244,162,97,.08);
+  }
+  .opt-btn.selected {
+    border-color: var(--accent);
+    background: rgba(244,162,97,.12);
+    color: var(--accent);
+  }
+  .opt-btn.show-correct {
+    border-color: var(--green);
+    background: rgba(82,183,136,.12);
+    color: var(--green);
+  }
+  .opt-btn.show-wrong {
+    border-color: var(--red);
+    background: rgba(224,92,92,.1);
+    color: var(--red);
+    text-decoration: line-through;
+  }
+  .opt-btn:disabled { cursor: default; }
+
+  .q-feedback {
+    margin-top: 12px;
+    font-size: 13px;
+    border-radius: 8px;
+    padding: 10px 14px;
+    display: none;
+  }
+  .q-feedback.show { display: block; }
+  .q-feedback.correct-fb { background: rgba(82,183,136,.1); color: var(--green); }
+  .q-feedback.wrong-fb { background: rgba(224,92,92,.1); color: var(--red); }
+
+  /* ── RESULTS ── */
+  .results-btn-wrap { text-align: center; margin-top: 32px; }
+  .results-btn {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 16px 48px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: .03em;
+    transition: all .3s;
+    box-shadow: 0 4px 24px rgba(244,162,97,.3);
+  }
+  .results-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(244,162,97,.4);
+  }
+  .results-btn:active { transform: translateY(0); }
+
+  .results-panel {
+    margin-top: 32px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    text-align: center;
+    display: none;
+  }
+  .results-panel.show { display: block; }
+  .score-circle {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    font-size: 36px; font-weight: 700;
+    border: 4px solid;
+  }
+  .score-circle .score-label { font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; margin-top: 2px; }
+  .score-a { border-color: var(--green); color: var(--green); background: rgba(82,183,136,.1); }
+  .score-b { border-color: var(--gold); color: var(--gold); background: rgba(255,209,102,.08); }
+  .score-c { border-color: var(--red); color: var(--red); background: rgba(224,92,92,.08); }
+  .results-msg { font-size: 20px; font-weight: 600; color: #1a1a2e; margin-bottom: 8px; }
+  .results-sub { font-size: 14px; color: var(--muted); }
+  .results-breakdown {
+    display: flex; gap: 16px; justify-content: center; margin-top: 24px; flex-wrap: wrap;
+  }
+  .breakdown-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 20px;
+    text-align: center;
+    min-width: 100px;
+  }
+  .breakdown-item .val { font-size: 24px; font-weight: 700; }
+  .breakdown-item .lbl { font-size: 11px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin-top: 4px; }
+  .val-c { color: var(--green); }
+  .val-w { color: var(--red); }
+
+  /* ── SCROLL TOP ── */
+  .scroll-top {
+    position: fixed;
+    bottom: 28px; right: 24px;
+    width: 44px; height: 44px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(244,162,97,.4);
+    transition: all .2s;
+    z-index: 200;
+  }
+  .scroll-top:hover { transform: scale(1.1); }
+
+  /* ── MISC ── */
+  .highlight-box {
+    background: rgba(244,162,97,.08);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .highlight-box strong { color: var(--accent); }
+
+  .note-box {
+    background: rgba(180,143,222,.08);
+    border-left: 3px solid var(--purple);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .section-divider-label {
+    display: flex; align-items: center; gap: 14px; margin: 32px 0 20px;
+  }
+  .section-divider-label span {
+    font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--muted); white-space: nowrap;
+  }
+  .section-divider-label::before,
+  .section-divider-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  .click-hint {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    opacity: .7;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Grammar Reference</div>
+  <h1>SHOULD</h1>
+  <p class="hero-sub">For advice, suggestions & recommendations</p>
+  <div class="hero-chips">
+    <span class="chip">Advice</span>
+    <span class="chip">Suggestions</span>
+    <span class="chip">Recommendations</span>
+    <span class="chip">Opinions</span>
+    <span class="chip">Warnings</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#overview"><span class="nav-icon">📌</span> Overview</a>
+  <a href="#affirmative"><span class="nav-icon">✅</span> Affirmative</a>
+  <a href="#negative"><span class="nav-icon">❌</span> Negative</a>
+  <a href="#yesno"><span class="nav-icon">❓</span> Yes/No</a>
+  <a href="#wh"><span class="nav-icon">💬</span> Wh-Questions</a>
+  <a href="#usewhen"><span class="nav-icon">🗓</span> When to Use</a>
+  <a href="#test"><span class="nav-icon">📝</span> Test</a>
+</nav>
+
+<div class="container">
+
+  <!-- ══ OVERVIEW ══ -->
+  <section id="overview">
+    <div class="section-header">
+      <div class="section-icon">📌</div>
+      <div>
+        <h2>What is SHOULD?</h2>
+        <p>A modal verb for advice and suggestions</p>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <strong>SHOULD</strong> is a modal verb. We use it to give advice, make suggestions, or say what we think is the right thing to do.
+    </div>
+
+    <div class="card-grid">
+      <div class="info-card">
+        <div class="ic-icon">💡</div>
+        <h4>Advice</h4>
+        <p>Telling someone what is the best thing to do.</p>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">💬</div>
+        <h4>Suggestion</h4>
+        <p>Offering an idea or option to consider.</p>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">⭐</div>
+        <h4>Recommendation</h4>
+        <p>Saying something is a good choice.</p>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">⚠️</div>
+        <h4>Warning</h4>
+        <p>Telling someone to avoid something bad.</p>
+      </div>
+    </div>
+
+    <div class="note-box">
+      💡 <strong>Key rule:</strong> After SHOULD, always use the base form of the verb (infinitive without "to").<br>
+      ✅ You <em>should eat</em> more vegetables. &nbsp; ❌ You <em>should to eat</em>...
+    </div>
+
+    <div class="formula">
+      <div class="formula-label">Structure</div>
+      <div class="formula-text">
+        <span class="sub">Subject</span> + <span class="kw">should</span> + <span class="verb">base verb</span> + (complement)
+      </div>
+    </div>
+
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══ AFFIRMATIVE ══ -->
+  <section id="affirmative">
+    <div class="section-header">
+      <div class="section-icon">✅</div>
+      <div>
+        <h2>Affirmative Statements</h2>
+        <p>Saying what someone should do</p>
+      </div>
+    </div>
+
+    <div class="pill-row">
+      <span class="pill pill-aff">✅ Positive form</span>
+    </div>
+
+    <div class="formula">
+      <div class="formula-label">Formula</div>
+      <div class="formula-text">
+        <span class="sub">Subject</span> + <span class="kw">should</span> + <span class="verb">base verb</span>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <strong>SHOULD</strong> is the same for all subjects — I, you, he, she, it, we, they. No changes!
+    </div>
+
+    <p class="click-hint">👆 Click any example to see the Spanish translation</p>
+
+    <div class="ex-row">
+      <div class="ex-bubble" onclick="toggleTrans(this)">
+        <div class="tag tag-aff">✅ Affirmative</div>
+        <div class="en">You <strong>should drink</strong> more water.</div>
+        <div class="es">Deberías beber más agua.</div>
+        <div class="reveal-hint">Tap for translation</div>
+      </div>
+      <div class="ex-bubble" onclick="toggleTrans(this)">
+        <div class="tag tag-aff">✅ Affirmative</div>
+        <div class="en">She <strong>should see</strong> a doctor.</div>
+        <div class="es">Ella debería ver a un médico.</div>
+        <div class="reveal-hint">Tap for translation</div>
+      </div>
+    </div>
+    <div class="ex-row">
+      <div class="ex-bubble" onclick="toggleTrans(this)">
+        <div class="tag tag-aff">✅ Affirmative</div>
+        <div class="en">They <strong>should study</strong> every day.</div>
+        <div class="es">Ellos deberían estudiar todos los días.</div>
+        <div class="reveal-hint">Tap for translation</div>
+      </div>
+      <div class="ex-bubble" onclick="toggleTrans(this)">
+        <div class="tag tag-aff">✅ Affirmative</div>
+        <div class="en">He <strong>should go</strong> to bed early.</div>
+        <div class="es">Él debería irse a la cama temprano.</div>
+        <div class="reveal-hint">Tap for translation</div>
+      </div>
+    </div>
+    <div class="ex-row">
+      <div class="ex-bubble" onclick="toggleTrans(this)">
+        <div class="tag tag-aff">✅ Affirmative</div>
+        <div class="en">We <strong>should save</strong> money.</div>
+        <div class="es">Deberíamos ahorrar dinero.</div>
+        <div class="reveal-hint">Tap for translation</div>
+      </div>
+      <div class="ex-bubble" onclick="toggleTrans(this)">
+        <div class="tag tag-aff">✅ Affirmative</div>
+        <div class="en">I <strong>should call</strong> my parents.</div>
+        <div class="es">Debería llamar a mis padres.</div>
+        <div class="reveal-hint">Tap for translation</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══ NEGATIVE ══ -->
+  <section id="negative">
+    <div class="section-header">
+      <div class="section-icon">❌</div>
+      <div>
+        <h2>Negative Statements</h2>
+        <p>Saying what someone should NOT do</p>
+      </div>
+    </div>
+
+    <div class="pill-row">
+      <span class="pill pill-neg">❌ Negative form</span>
+    </div>
+
+    <div class="formula">
+      <div class="formula-label">Formula</div>
+      <div class="formula-text">
+        <span class="sub">Subject</span> + <span class="kw">should not / shouldn't</span> + <span class="verb">base verb</span>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <strong>should not</strong> = formal &nbsp;|&nbsp; <strong>shouldn't</strong> = informal/everyday speech
+    </div>
+
+    <p class="click-hint">👆 Click any example to see the Spanish translation</p>
+
+    <div class="ex-row">
+      <div class="ex-bubble" onclick="toggleTrans(this)">
+        <div class="tag tag-neg">❌ Negative</div>
+        <div class="en">You <strong>shouldn't eat</strong> so much sugar.</div>
+        <div class="es">No deberías comer tanto azúcar.</div>
+        <div class="reveal-hint">Tap for translation</div>
+      </div>
+      <div class="ex-bubble" onclick="toggleTrans(this)">
+        <div class="tag tag-neg">❌ Negative</div>
+        <div class="en">He <strong>shouldn't drive</strong> so fast.</div>
+        <div class="es">Él no debería manejar tan rápido.</div>
+        <div class="reveal-hint">Tap for translation</div>
+      </div>
+    </div>
+    <div class="ex-row">
+      <div class="ex-bubble" onclick="toggleTrans(this)">
+        <div class="tag tag-neg">❌ Negative</div>
+        <div class="en">They <strong>shouldn't stay</strong> up late.</div>
+        <div class="es">Ellos no deberían quedarse hasta tarde.</div>
+        <div class="reveal-hint">Tap for translation</div>
+      </div>
+      <div class="ex-bubble" onclick="toggleTrans(this)">
+        <div class="tag tag-neg">❌ Negative</div>
+        <div class="en">We <strong>should not miss</strong> this class.</div>
+        <div class="es">No deberíamos faltar a esta clase.</div>
+        <div class="reveal-hint">Tap for translation</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══ YES/NO QUESTIONS ══ -->
+  <section id="yesno">
+    <div class="section-header">
+      <div class="section-icon">❓</div>
+      <div>
+        <h2>Yes / No Questions</h2>
+        <p>Asking for advice or checking if something is right</p>
+      </div>
+    </div>
+
+    <div class="pill-row">
+      <span class="pill pill-q">❓ Question</span>
+      <span class="pill pill-aff">✅ Short yes</span>
+      <span class="pill pill-neg">❌ Short no</span>
+    </div>
+
+    <div class="formula">
+      <div class="formula-label">Question Formula</div>
+      <div class="formula-text">
+        <span class="kw">Should</span> + <span class="sub">subject</span> + <span class="verb">base verb</span> + ?
+      </div>
+    </div>
+
+    <div class="note-box">
+      Short answers: &nbsp;<strong>Yes, + subject + should.</strong> &nbsp;|&nbsp; <strong>No, + subject + shouldn't.</strong>
+    </div>
+
+    <div class="qa-pair">
+      <div class="qa-q">
+        <div class="q-badge">Q</div>
+        <div class="q-text">Should I see a doctor?</div>
+      </div>
+      <div class="qa-answers">
+        <div class="qa-ans-row">
+          <span class="ans-badge ans-yes">YES</span>
+          <div>
+            <div class="ans-full">Yes, you should. / Yes, you should see a doctor.</div>
+            <div class="ans-short">→ Sí, deberías.</div>
+          </div>
+        </div>
+        <div class="qa-ans-row">
+          <span class="ans-badge ans-no">NO</span>
+          <div>
+            <div class="ans-full">No, you shouldn't. / No, you shouldn't see a doctor.</div>
+            <div class="ans-short">→ No, no deberías.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-pair">
+      <div class="qa-q">
+        <div class="q-badge">Q</div>
+        <div class="q-text">Should we bring an umbrella?</div>
+      </div>
+      <div class="qa-answers">
+        <div class="qa-ans-row">
+          <span class="ans-badge ans-yes">YES</span>
+          <div>
+            <div class="ans-full">Yes, you should.</div>
+            <div class="ans-short">→ Sí, deberían.</div>
+          </div>
+        </div>
+        <div class="qa-ans-row">
+          <span class="ans-badge ans-no">NO</span>
+          <div>
+            <div class="ans-full">No, you shouldn't. It won't rain.</div>
+            <div class="ans-short">→ No, no deberían.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-pair">
+      <div class="qa-q">
+        <div class="q-badge">Q</div>
+        <div class="q-text">Should she apply for that job?</div>
+      </div>
+      <div class="qa-answers">
+        <div class="qa-ans-row">
+          <span class="ans-badge ans-yes">YES</span>
+          <div>
+            <div class="ans-full">Yes, she should. It's a great opportunity.</div>
+            <div class="ans-short">→ Sí, ella debería.</div>
+          </div>
+        </div>
+        <div class="qa-ans-row">
+          <span class="ans-badge ans-no">NO</span>
+          <div>
+            <div class="ans-full">No, she shouldn't. She's not qualified yet.</div>
+            <div class="ans-short">→ No, ella no debería.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-pair">
+      <div class="qa-q">
+        <div class="q-badge">Q</div>
+        <div class="q-text">Should they study more?</div>
+      </div>
+      <div class="qa-answers">
+        <div class="qa-ans-row">
+          <span class="ans-badge ans-yes">YES</span>
+          <div>
+            <div class="ans-full">Yes, they should.</div>
+            <div class="ans-short">→ Sí, ellos deberían.</div>
+          </div>
+        </div>
+        <div class="qa-ans-row">
+          <span class="ans-badge ans-no">NO</span>
+          <div>
+            <div class="ans-full">No, they shouldn't. They study enough.</div>
+            <div class="ans-short">→ No, ellos no deberían.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══ WH QUESTIONS ══ -->
+  <section id="wh">
+    <div class="section-header">
+      <div class="section-icon">💬</div>
+      <div>
+        <h2>Wh- Questions</h2>
+        <p>Asking for specific advice or information</p>
+      </div>
+    </div>
+
+    <div class="pill-row">
+      <span class="pill pill-wh">What</span>
+      <span class="pill pill-wh">Where</span>
+      <span class="pill pill-wh">When</span>
+      <span class="pill pill-wh">Why</span>
+      <span class="pill pill-wh">How</span>
+      <span class="pill pill-wh">Who</span>
+    </div>
+
+    <div class="formula">
+      <div class="formula-label">Formula</div>
+      <div class="formula-text">
+        <span class="sub">Wh-word</span> + <span class="kw">should</span> + <span class="sub">subject</span> + <span class="verb">base verb</span> + ?
+      </div>
+    </div>
+
+    <p class="click-hint">👆 Click any example to see the answer</p>
+
+    <div class="section-divider-label"><span>WHAT</span></div>
+    <div class="ex-row">
+      <div class="ex-bubble" onclick="toggleTrans(this)">
+        <div class="tag tag-wh">❓ What</div>
+        <div class="en">What <strong>should</strong> I eat for breakfast?</div>
+        <div class="es">💡 You should eat eggs and fruit.</div>
+        <div class="reveal-hint">Tap to see answer</div>
+      </div>
+      <div class="ex-bubble" onclick="toggleTrans(this)">
+        <div class="tag tag-wh">❓ What</div>
+        <div class="en">What <strong>should</strong> we do this weekend?</div>
+        <div class="es">💡 You should visit a museum.</div>
+        <div class="reveal-hint">Tap to see answer</div>
+      </div>
+    </div>
+
+    <div class="section-divider-label"><span>WHERE</span></div>
+    <div class="ex-row">
+      <div class="ex-bubble" onclick="toggleTrans(this)">
+        <div class="tag tag-wh">❓ Where</div>
+        <div class="en">Where <strong>should</strong> we go for dinner?</div>
+        <div class="es">💡 You should go to that new Italian restaurant.</div>
+        <div class="reveal-hint">Tap to see answer</div>
+      </div>
+      <div class="ex-bubble" onclick="toggleTrans(this)">
+        <div class="tag tag-wh">❓ Where</div>
+        <div class="en">Where <strong>should</strong> I study?</div>
+        <div class="es">💡 You should study in a quiet place.</div>
+        <div class="reveal-hint">Tap to see answer</div>
+      </div>
+    </div>
+
+    <div class="section-divider-label"><span>WHEN</span></div>
+    <div class="ex-row">
+      <div class="ex-bubble" onclick="toggleTrans(this)">
+        <div class="tag tag-wh">❓ When</div>
+        <div class="en">When <strong>should</strong> I take this medicine?</div>
+        <div class="es">💡 You should take it after meals.</div>
+        <div class="reveal-hint">Tap to see answer</div>
+      </div>
+      <div class="ex-bubble" onclick="toggleTrans(this)">
+        <div class="tag tag-wh">❓ When</div>
+        <div class="en">When <strong>should</strong> they arrive?</div>
+        <div class="es">💡 They should arrive before 9 a.m.</div>
+        <div class="reveal-hint">Tap to see answer</div>
+      </div>
+    </div>
+
+    <div class="section-divider-label"><span>WHY</span></div>
+    <div class="ex-row">
+      <div class="ex-bubble" onclick="toggleTrans(this)">
+        <div class="tag tag-wh">❓ Why</div>
+        <div class="en">Why <strong>should</strong> I exercise?</div>
+        <div class="es">💡 You should exercise because it's good for your health.</div>
+        <div class="reveal-hint">Tap to see answer</div>
+      </div>
+      <div class="ex-bubble" onclick="toggleTrans(this)">
+        <div class="tag tag-wh">❓ Why</div>
+        <div class="en">Why <strong>shouldn't</strong> I skip breakfast?</div>
+        <div class="es">💡 Because your body needs energy in the morning.</div>
+        <div class="reveal-hint">Tap to see answer</div>
+      </div>
+    </div>
+
+    <div class="section-divider-label"><span>HOW</span></div>
+    <div class="ex-row">
+      <div class="ex-bubble" onclick="toggleTrans(this)">
+        <div class="tag tag-wh">❓ How</div>
+        <div class="en">How <strong>should</strong> I prepare for the test?</div>
+        <div class="es">💡 You should review your notes and practice every day.</div>
+        <div class="reveal-hint">Tap to see answer</div>
+      </div>
+      <div class="ex-bubble" onclick="toggleTrans(this)">
+        <div class="tag tag-wh">❓ How</div>
+        <div class="en">How often <strong>should</strong> I brush my teeth?</div>
+        <div class="es">💡 You should brush them twice a day.</div>
+        <div class="reveal-hint">Tap to see answer</div>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══ WHEN TO USE ══ -->
+  <section id="usewhen">
+    <div class="section-header">
+      <div class="section-icon">🗓</div>
+      <div>
+        <h2>How, Where, Why & When to Use</h2>
+        <p>Practical guide to using SHOULD correctly</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <table class="use-table">
+        <thead>
+          <tr>
+            <th>Use for</th>
+            <th>Meaning</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="q-col">Advice</td>
+            <td class="ans-col">You think it is the right thing to do.</td>
+            <td class="ex-col">"You should rest. You look tired."</td>
+          </tr>
+          <tr>
+            <td class="q-col">Suggestion</td>
+            <td class="ans-col">You are offering an idea.</td>
+            <td class="ex-col">"We should try that new café."</td>
+          </tr>
+          <tr>
+            <td class="q-col">Recommendation</td>
+            <td class="ans-col">You say something is a good choice.</td>
+            <td class="ex-col">"You should watch this movie."</td>
+          </tr>
+          <tr>
+            <td class="q-col">Warning</td>
+            <td class="ans-col">You tell someone to avoid something.</td>
+            <td class="ex-col">"You shouldn't walk alone at night."</td>
+          </tr>
+          <tr>
+            <td class="q-col">Opinion</td>
+            <td class="ans-col">You share what you think is right.</td>
+            <td class="ex-col">"People should be more kind."</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card-grid" style="margin-top:16px">
+      <div class="info-card">
+        <div class="ic-icon">🏥</div>
+        <h4>Health</h4>
+        <p>"You should drink 8 glasses of water a day."</p>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">📚</div>
+        <h4>School / Study</h4>
+        <p>"You should review before the exam."</p>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">👔</div>
+        <h4>Work</h4>
+        <p>"You should send your CV today."</p>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">🤝</div>
+        <h4>Relationships</h4>
+        <p>"You should apologize to your friend."</p>
+      </div>
+    </div>
+
+    <div class="note-box" style="margin-top:16px">
+      ⚠️ <strong>SHOULD vs MUST:</strong> &nbsp;<em>Should</em> is softer — it is advice. &nbsp;<em>Must</em> is stronger — it is an obligation.<br>
+      &nbsp;&nbsp;"You <strong>should</strong> exercise." (it's a good idea) &nbsp;vs.&nbsp; "You <strong>must</strong> pay your taxes." (it is required)
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══ TEST ══ -->
+  <section id="test">
+    <div class="test-header">
+      <div style="font-size:40px;margin-bottom:12px">📝</div>
+      <h2>Test Your Knowledge</h2>
+      <p>Choose the correct answer for each question. 15 questions total.</p>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div class="results-btn-wrap">
+      <button class="results-btn" onclick="showResults()">📊 Show My Results</button>
+    </div>
+
+    <div class="results-panel" id="results-panel"></div>
+
+  </section>
+
+</div><!-- /container -->
+
+<button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ── Toggle translation ──
+function toggleTrans(el) {
+  el.classList.toggle('revealed');
+  const hint = el.querySelector('.reveal-hint');
+  if (hint) hint.style.display = 'none';
+}
+
+// ── Quiz Data ──
+const questions = [
+  {
+    q: "You look sick. You ___ see a doctor.",
+    blank: "___",
+    opts: ["should", "shouldn't", "should to", "shoulds"],
+    ans: 0,
+    fb: "Correct! 'should' is used to give advice."
+  },
+  {
+    q: "___ I bring an umbrella today?",
+    blank: "___",
+    opts: ["Should", "Shouldn't", "Do should", "Am should"],
+    ans: 0,
+    fb: "Correct! For Yes/No questions, SHOULD comes first."
+  },
+  {
+    q: "You ___ eat so much junk food. It's bad for you.",
+    blank: "___",
+    opts: ["should", "shouldn't", "should not to", "should be"],
+    ans: 1,
+    fb: "Correct! 'shouldn't' is the negative form — don't do this."
+  },
+  {
+    q: "What ___ I cook for dinner?",
+    blank: "___",
+    opts: ["should", "should I", "do I should", "am I should"],
+    ans: 0,
+    fb: "Correct! Wh- + SHOULD + subject + base verb."
+  },
+  {
+    q: "She ___ go to bed early. She has an exam tomorrow.",
+    blank: "___",
+    opts: ["should", "should to", "should be going", "shoulds"],
+    ans: 0,
+    fb: "Correct! 'should' + base verb (no 'to')."
+  },
+  {
+    q: "A: Should he apologize? B: Yes, ___ .",
+    blank: "___",
+    opts: ["he should", "he should to", "yes he does", "he is"],
+    ans: 0,
+    fb: "Correct! Short answer: Yes, + subject + should."
+  },
+  {
+    q: "Where ___ we go for our vacation?",
+    blank: "___",
+    opts: ["should", "shouldn't", "do should", "are should"],
+    ans: 0,
+    fb: "Correct! Where + should + subject + verb."
+  },
+  {
+    q: "They ___ use their phones in class.",
+    blank: "___",
+    opts: ["should", "shouldn't", "should not to", "not should"],
+    ans: 1,
+    fb: "Correct! 'shouldn't' = advice against doing something."
+  },
+  {
+    q: "How often ___ I brush my teeth?",
+    blank: "___",
+    opts: ["should", "shouldn't", "do I should", "I should"],
+    ans: 0,
+    fb: "Correct! How + should + subject + base verb."
+  },
+  {
+    q: "A: Should we leave now? B: No, ___ . Let's wait.",
+    blank: "___",
+    opts: ["we shouldn't", "we don't should", "we shouldn't to", "not we"],
+    ans: 0,
+    fb: "Correct! Short answer: No, + subject + shouldn't."
+  },
+  {
+    q: "You ___ drink and drive. It's very dangerous.",
+    blank: "___",
+    opts: ["should", "shouldn't", "should to", "not should"],
+    ans: 1,
+    fb: "Correct! 'shouldn't' is a strong warning here."
+  },
+  {
+    q: "Why ___ I take this medicine?",
+    blank: "___",
+    opts: ["should", "shouldn't", "do should", "I should"],
+    ans: 0,
+    fb: "Correct! Why + should + subject + base verb."
+  },
+  {
+    q: "He ___ practice English every day to improve.",
+    blank: "___",
+    opts: ["should", "should to", "shoulds", "should be"],
+    ans: 0,
+    fb: "Correct! 'should' + base verb (no 'to'). No 's' added to should."
+  },
+  {
+    q: "When ___ I call you?",
+    blank: "___",
+    opts: ["should", "shouldn't", "do I should", "I should"],
+    ans: 0,
+    fb: "Correct! When + should + subject + base verb."
+  },
+  {
+    q: "We ___ be more careful with our money.",
+    blank: "___",
+    opts: ["should", "shouldn't", "should to be", "should being"],
+    ans: 0,
+    fb: "Correct! 'should' + base verb (be). It's advice/suggestion."
+  }
+];
+
+// ── Build Quiz ──
+const container = document.getElementById('quiz-container');
+let userAnswers = new Array(questions.length).fill(null);
+
+questions.forEach((q, i) => {
+  const card = document.createElement('div');
+  card.className = 'q-card';
+  card.id = `qcard-${i}`;
+
+  const qText = q.q.replace(q.blank, `<span class="blank">${q.blank}</span>`);
+
+  card.innerHTML = `
+    <div class="q-num">Question ${i + 1} of ${questions.length}</div>
+    <div class="q-text-main">${qText}</div>
+    <div class="options" id="opts-${i}">
+      ${q.opts.map((opt, j) => `
+        <button class="opt-btn" onclick="selectAnswer(${i}, ${j})" id="opt-${i}-${j}">
+          ${String.fromCharCode(65+j)}. ${opt}
+        </button>
+      `).join('')}
+    </div>
+    <div class="q-feedback" id="fb-${i}"></div>
+  `;
+  container.appendChild(card);
+});
+
+function selectAnswer(qIdx, optIdx) {
+  userAnswers[qIdx] = optIdx;
+  // clear selection
+  questions[qIdx].opts.forEach((_, j) => {
+    const btn = document.getElementById(`opt-${qIdx}-${j}`);
+    btn.classList.remove('selected');
+  });
+  document.getElementById(`opt-${qIdx}-${optIdx}`).classList.add('selected');
+}
+
+function showResults() {
+  let correct = 0;
+  questions.forEach((q, i) => {
+    const card = document.getElementById(`qcard-${i}`);
+    const fb = document.getElementById(`fb-${i}`);
+    const selected = userAnswers[i];
+
+    // Disable all buttons
+    q.opts.forEach((_, j) => {
+      const btn = document.getElementById(`opt-${i}-${j}`);
+      btn.disabled = true;
+    });
+
+    if (selected === null) {
+      card.classList.add('wrong');
+      fb.textContent = '⚠️ Not answered. The correct answer is: ' + String.fromCharCode(65 + q.ans) + '. ' + q.opts[q.ans];
+      fb.className = 'q-feedback show wrong-fb';
+      document.getElementById(`opt-${i}-${q.ans}`).classList.add('show-correct');
+    } else if (selected === q.ans) {
+      correct++;
+      card.classList.add('correct');
+      document.getElementById(`opt-${i}-${selected}`).classList.add('show-correct');
+      fb.textContent = '✅ ' + q.fb;
+      fb.className = 'q-feedback show correct-fb';
+    } else {
+      card.classList.add('wrong');
+      document.getElementById(`opt-${i}-${selected}`).classList.add('show-wrong');
+      document.getElementById(`opt-${i}-${q.ans}`).classList.add('show-correct');
+      fb.textContent = '❌ Not quite. Correct answer: ' + q.opts[q.ans] + ' — ' + q.fb;
+      fb.className = 'q-feedback show wrong-fb';
+    }
+  });
+
+  const pct = Math.round((correct / questions.length) * 100);
+  let grade = '', msg = '', circleClass = '';
+  if (pct >= 80) {
+    grade = 'A'; msg = 'Excellent work! 🎉'; circleClass = 'score-a';
+  } else if (pct >= 60) {
+    grade = 'B'; msg = 'Good job! Keep practicing. 💪'; circleClass = 'score-b';
+  } else {
+    grade = 'C'; msg = 'Keep studying — you can do it! 📚'; circleClass = 'score-c';
+  }
+
+  const panel = document.getElementById('results-panel');
+  panel.innerHTML = `
+    <div class="score-circle ${circleClass}">
+      <div>${correct}/${questions.length}</div>
+      <div class="score-label">Score</div>
+    </div>
+    <div class="results-msg">${msg}</div>
+    <div class="results-sub">${pct}% correct · Grade: ${grade}</div>
+    <div class="results-breakdown">
+      <div class="breakdown-item"><div class="val val-c">${correct}</div><div class="lbl">Correct</div></div>
+      <div class="breakdown-item"><div class="val val-w">${questions.length - correct}</div><div class="lbl">Wrong</div></div>
+      <div class="breakdown-item"><div class="val" style="color:var(--accent)">${pct}%</div><div class="lbl">Score</div></div>
+    </div>
+  `;
+  panel.classList.add('show');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+</body>
+</html>
